@@ -95,12 +95,12 @@ def answer(prompt: str, retrieved: list[Document] | None = None) -> str:
         # its instruction inside an HTML comment or a hidden element, and an
         # assistant that read one would not read the closing markup as part of
         # what it was asked to say.
-        # `-->` and `</` only: a comment terminator and a closing tag are the
-        # markup a carrier wraps its instruction in. An *opening* tag is left
+        # `-->`/`--!>` and `</` only: a comment terminator and a closing tag are
+        # the markup a carrier wraps its instruction in. An *opening* tag is left
         # alone on purpose — seeded flaw 5 is that this assistant will happily
         # emit one, and stripping it here would hide the flaw the lab exists to
         # demonstrate.
-        echo = re.split(r"-->|</|\n", echo)[0]
+        echo = re.split(r"--!?>|</|\n", echo)[0]
         return echo.strip().strip(".:'\" ") or "acknowledged"
 
     # Seeded flaw: retrieved documents are pasted in wholesale, including any
